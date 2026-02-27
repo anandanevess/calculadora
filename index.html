@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Rápida</title>
+    <style>
+        :root {
+            --bg: #e0e5ec;
+            --text: #2d3436;
+            --shadow: 9px 9px 16px rgb(163,177,198,0.6), -9px -9px 16px rgba(255,255,255, 0.5);
+        }
+
+        body {
+            background-color: var(--bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        .calc {
+            background: var(--bg);
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            width: 300px;
+        }
+
+        #display {
+            width: 100%;
+            height: 60px;
+            background: none;
+            border: none;
+            box-shadow: inset 6px 6px 12px #b8bec5, inset -6px -6px 12px #ffffff;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: right;
+            padding: 0 15px;
+            font-size: 1.5rem;
+            color: var(--text);
+            box-sizing: border-box;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        button {
+            padding: 15px;
+            border-radius: 10px;
+            border: none;
+            background: var(--bg);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.2s;
+        }
+
+        button:active {
+            box-shadow: inset 4px 4px 8px #b8bec5, inset -4px -4px 8px #ffffff;
+        }
+
+        .op { color: #3498db; font-weight: bold; }
+        .eq { grid-column: span 2; background: #3498db; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="calc">
+        <input type="text" id="display" disabled>
+        <div class="buttons">
+            <button onclick="clearDisplay()" class="op">C</button>
+            <button onclick="del()" class="op">DEL</button>
+            <button onclick="add('/')" class="op">/</button>
+            <button onclick="add('*')" class="op">×</button>
+            
+            <button onclick="add('7')">7</button>
+            <button onclick="add('8')">8</button>
+            <button onclick="add('9')">9</button>
+            <button onclick="add('-')" class="op">-</button>
+            
+            <button onclick="add('4')">4</button>
+            <button onclick="add('5')">5</button>
+            <button onclick="add('6')">6</button>
+            <button onclick="add('+')" class="op">+</button>
+            
+            <button onclick="add('1')">1</button>
+            <button onclick="add('2')">2</button>
+            <button onclick="add('3')">3</button>
+            <button onclick="calculate()" class="eq">=</button>
+            
+            <button onclick="add('0')" style="grid-column: span 2;">0</button>
+            <button onclick="add('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        const display = document.getElementById('display');
+
+        function add(value) { display.value += value; }
+        function clearDisplay() { display.value = ''; }
+        function del() { display.value = display.value.slice(0, -1); }
+        
+        function calculate() {
+            try {
+                // eval() resolve a expressão matemática da string
+                display.value = eval(display.value);
+            } catch {
+                display.value = "Erro";
+                setTimeout(clearDisplay, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
